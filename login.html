@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Registration</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <!-- Animated Moving Blocks in Background -->
+  <ul class="bg-blocks">
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+  </ul>
+
+  <!-- Fixed Centered Auth Card -->
+  <div class="auth-card">
+    
+    <!-- Sign In Form -->
+    <div class="form-wrapper" id="signInForm">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Please enter your details to sign in.</p>
+      
+      <form action="#" method="POST">
+        <div class="input-group">
+          <label for="signin-email">Email</label>
+          <input type="email" id="signin-email" placeholder="name@company.com" required />
+        </div>
+        
+        <div class="input-group">
+          <label for="signin-password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="signin-password" placeholder="••••••••" required />
+            <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+              <svg class="eye-icon eye-open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg class="eye-icon eye-off hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.007 10.007 0 014.122-.963c4.478 0 8.268 2.943 9.542 7a9.97 9.97 0 01-2.502 4.148M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 6L3 3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a href="#" class="forgot-pass">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <div class="toggle-text">
+        Don't have an account? <a href="#" id="toSignUp">Sign up</a>
+      </div>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div class="form-wrapper hidden" id="signUpForm">
+      <h2>Create Account</h2>
+      <p class="subtitle">Start your journey with us today.</p>
+      
+      <form action="#" method="POST">
+        <div class="input-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" placeholder="John Doe" required />
+        </div>
+
+        <div class="input-group">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" placeholder="name@company.com" required />
+        </div>
+        
+        <div class="input-group">
+          <label for="signup-password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="signup-password" placeholder="Create a password" required />
+            <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+              <svg class="eye-icon eye-open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg class="eye-icon eye-off hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.007 10.007 0 014.122-.963c4.478 0 8.268 2.943 9.542 7a9.97 9.97 0 01-2.502 4.148M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 6L3 3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Create Account</button>
+      </form>
+
+      <div class="toggle-text">
+        Already have an account? <a href="#" id="toSignIn">Sign in</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js">
+
+    // Form switching logic (Sign In vs Sign Up)
+const signInForm = document.getElementById('signInForm');
+const signUpForm = document.getElementById('signUpForm');
+const toSignUpLink = document.getElementById('toSignUp');
+const toSignInLink = document.getElementById('toSignIn');
+
+toSignUpLink.addEventListener('click', (e) => {
+  e.preventDefault();
+  signInForm.classList.add('hidden');
+  signUpForm.classList.remove('hidden');
+});
+
+toSignInLink.addEventListener('click', (e) => {
+  e.preventDefault();
+  signUpForm.classList.add('hidden');
+  signInForm.classList.remove('hidden');
+});
+
+// Password visibility toggle (Eye icon logic)
+const togglePasswordButtons = document.querySelectorAll('.toggle-password');
+
+togglePasswordButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    // Find the input element inside the same wrapper container
+    const wrapper = button.closest('.password-wrapper');
+    const passwordInput = wrapper.querySelector('input');
+    const eyeOpen = button.querySelector('.eye-open');
+    const eyeOff = button.querySelector('.eye-off');
+
+    // Toggle between password and text input types
+    if (passwordInput.type === 'password') {
+      passwordInput.type = 'text';
+      eyeOpen.classList.add('hidden');
+      eyeOff.classList.remove('hidden');
+    } else {
+      passwordInput.type = 'password';
+      eyeOpen.classList.remove('hidden');
+      eyeOff.classList.add('hidden');
+    }
+  });
+});
+  </script>
+</body>
+</html>
