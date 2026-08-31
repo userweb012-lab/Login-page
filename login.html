@@ -1,48 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Authentication Portal</title>
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Alpine.js CDN -->
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Authentication Portal</title>
 
-  <style>
-    /* Prevents Alpine elements from flickering before initialization */
-    [x-cloak] { display: none !important; }
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    /* Floating background blocks animation */
-    @keyframes floatBlocks {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0.8; border-radius: 10px; }
-      100% { transform: translateY(-1200px) rotate(720deg); opacity: 0; border-radius: 50%; }
-    }
-    .animate-float {
-      animation: floatBlocks 22s infinite linear;
-    }
-  </style>
-</head>
-<body class="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-950 min-h-screen flex items-center justify-center p-4 relative overflow-hidden font-sans">
+    <!-- Alpine.js CDN -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
 
-  <!-- Floating Background Blocks -->
-  <ul class="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-    <li class="absolute block w-20 h-20 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[25%] animate-float" style="animation-delay: 0s;"></li>
-    <li class="absolute block w-10 h-10 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[10%] animate-float" style="animation-delay: 2s; animation-duration: 12s;"></li>
-    <li class="absolute block w-12 h-12 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[70%] animate-float" style="animation-delay: 4s;"></li>
-    <li class="absolute block w-24 h-24 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[40%] animate-float" style="animation-delay: 0s; animation-duration: 18s;"></li>
-    <li class="absolute block w-8 h-8 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[65%] animate-float" style="animation-delay: 0s;"></li>
-    <li class="absolute block w-28 h-28 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[85%] animate-float" style="animation-delay: 3s;"></li>
-    <li class="absolute block w-32 h-32 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[32%] animate-float" style="animation-delay: 7s;"></li>
-    <li class="absolute block w-11 h-11 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[55%] animate-float" style="animation-delay: 15s; animation-duration: 40s;"></li>
-    <li class="absolute block w-9 h-9 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[20%] animate-float" style="animation-delay: 2s; animation-duration: 35s;"></li>
-    <li class="absolute block w-36 h-36 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[85%] animate-float" style="animation-delay: 0s; animation-duration: 11s;"></li>
-  </ul>
+    <style>
+      /* Prevents Alpine elements from flickering before initialization */
+      [x-cloak] {
+        display: none !important;
+      }
 
-  <!-- Card Component Container -->
-  <div x-data="{ 
+      /* Floating background blocks animation */
+      @keyframes floatBlocks {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0.8;
+          border-radius: 10px;
+        }
+        100% {
+          transform: translateY(-1200px) rotate(720deg);
+          opacity: 0;
+          border-radius: 50%;
+        }
+      }
+      .animate-float {
+        animation: floatBlocks 22s infinite linear;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-br from-slate-500 via-emerald-950 to-slate-950 min-h-screen flex items-center justify-center p-4 relative overflow-hidden font-sans"
+  >
+    <!-- Floating Background Blocks -->
+    <ul
+      class="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none"
+    >
+      <li
+        class="absolute block w-20 h-20 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[25%] animate-float"
+        style="animation-delay: 0s"
+      ></li>
+      <li
+        class="absolute block w-10 h-10 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[10%] animate-float"
+        style="animation-delay: 2s; animation-duration: 12s"
+      ></li>
+      <li
+        class="absolute block w-12 h-12 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[70%] animate-float"
+        style="animation-delay: 4s"
+      ></li>
+      <li
+        class="absolute block w-24 h-24 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[40%] animate-float"
+        style="animation-delay: 0s; animation-duration: 18s"
+      ></li>
+      <li
+        class="absolute block w-8 h-8 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[65%] animate-float"
+        style="animation-delay: 0s"
+      ></li>
+      <li
+        class="absolute block w-28 h-28 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[85%] animate-float"
+        style="animation-delay: 3s"
+      ></li>
+      <li
+        class="absolute block w-32 h-32 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[32%] animate-float"
+        style="animation-delay: 7s"
+      ></li>
+      <li
+        class="absolute block w-11 h-11 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[55%] animate-float"
+        style="animation-delay: 15s; animation-duration: 40s"
+      ></li>
+      <li
+        class="absolute block w-9 h-9 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[20%] animate-float"
+        style="animation-delay: 2s; animation-duration: 35s"
+      ></li>
+      <li
+        class="absolute block w-36 h-36 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm -bottom-36 left-[85%] animate-float"
+        style="animation-delay: 0s; animation-duration: 11s"
+      ></li>
+    </ul>
+
+    <!-- Card Component Container -->
+    <div
+      x-data="{ 
          view: 'signin', 
          showPassword: false, 
          email: '', 
@@ -66,164 +113,391 @@
              this.errorMessage = 'Error connecting to user database.';
            }
          }
-       }" 
-       class="w-full max-w-md bg-slate-800/90 border border-slate-700/80 rounded-2xl shadow-2xl p-8 relative z-10 backdrop-blur-md">
-
-    <!-- 1. SIGN IN VIEW -->
-    <div x-show="view === 'signin'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="flex flex-col space-y-6">
-      
-      <div class="text-left">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Welcome Back</h2>
-        <p class="text-sm text-slate-400 mt-1">Please enter your credentials to sign in.</p>
-      </div>
-
-      <!-- Error Box -->
-      <div x-show="errorMessage" x-text="errorMessage" class="w-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs text-center font-medium p-3 rounded-lg"></div>
-
-      <form @submit.prevent="handleLogin()" class="flex flex-col space-y-4">
-        
-        <div class="flex flex-col space-y-1.5 text-left">
-          <label class="text-xs font-semibold text-slate-200">Email</label>
-          <input x-model="email" type="email" placeholder="name@company.com" required 
-                 class="w-full px-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
+       }"
+      class="w-full max-w-md bg-slate-800/90 border border-slate-700/80 rounded-2xl shadow-2xl p-8 relative z-10 backdrop-blur-md"
+    >
+      <!-- 1. SIGN IN VIEW -->
+      <div
+        x-show="view === 'signin'"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        class="flex flex-col space-y-6"
+      >
+        <div class="text-left">
+          <h2 class="text-2xl font-bold text-white tracking-tight">
+            Welcome Back
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Please enter your credentials to sign in.
+          </p>
         </div>
 
-        <div class="flex flex-col space-y-1.5 text-left">
-          <label class="text-xs font-semibold text-slate-200">Password</label>
-          <div class="relative flex items-center">
-            <input :type="showPassword ? 'text' : 'password'" x-model="password" placeholder="••••••••" required 
-                   class="w-full pl-4 pr-11 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
-            <button type="button" @click="showPassword = !showPassword" class="absolute right-3.5 text-slate-400 hover:text-slate-200 focus:outline-none">
-              <svg x-show="!showPassword" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <svg x-show="showPassword" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" x-cloak>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.007 10.007 0 014.122-.963c4.478 0 8.268 2.943 9.542 7a9.97 9.97 0 01-2.502 4.148M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 6L3 3" />
-              </svg>
+        <!-- Error Box -->
+        <div
+          x-show="errorMessage"
+          x-text="errorMessage"
+          class="w-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs text-center font-medium p-3 rounded-lg"
+        ></div>
+
+        <form @submit.prevent="handleLogin()" class="flex flex-col space-y-4">
+          <div class="flex flex-col space-y-1.5 text-left">
+            <label class="text-xs font-semibold text-slate-200">Email</label>
+            <input
+              x-model="email"
+              type="email"
+              placeholder="name@company.com"
+              required
+              class="w-full px-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+            />
+          </div>
+
+          <div class="flex flex-col space-y-1.5 text-left">
+            <label class="text-xs font-semibold text-slate-200">Password</label>
+            <div class="relative flex items-center">
+              <input
+                :type="showPassword ? 'text' : 'password'"
+                x-model="password"
+                placeholder="••••••••"
+                required
+                class="w-full pl-4 pr-11 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+              />
+              <button
+                type="button"
+                @click="showPassword = !showPassword"
+                class="absolute right-3.5 text-slate-400 hover:text-slate-200 focus:outline-none"
+              >
+                <svg
+                  x-show="!showPassword"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  />
+                </svg>
+                <svg
+                  x-show="showPassword"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  x-cloak
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.007 10.007 0 014.122-.963c4.478 0 8.268 2.943 9.542 7a9.97 9.97 0 01-2.502 4.148M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 6L3 3"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-1">
+            <button
+              type="button"
+              @click="view = 'forgot'; errorMessage = ''"
+              class="text-xs text-emerald-400 hover:text-emerald-300 font-medium hover:underline"
+            >
+              Forgot password?
             </button>
           </div>
-        </div>
 
-        <div class="flex justify-end pt-1">
-          <button type="button" @click="view = 'forgot'; errorMessage = ''" class="text-xs text-emerald-400 hover:text-emerald-300 font-medium hover:underline">Forgot password?</button>
-        </div>
+          <button
+            type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-lg shadow-emerald-950/50 active:scale-[0.98] mt-2"
+          >
+            Sign In
+          </button>
+        </form>
 
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-lg shadow-emerald-950/50 active:scale-[0.98] mt-2">
-          Sign In
-        </button>
-      </form>
-
-      <p class="text-xs text-center text-slate-400 pt-2">
-        Don't have an account? 
-        <button @click="view = 'signup'; errorMessage = ''" class="text-emerald-400 hover:text-emerald-300 font-medium hover:underline">Sign up</button>
-      </p>
-    </div>
-
-    <!-- 2. SIGN UP VIEW -->
-    <div x-show="view === 'signup'" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="flex flex-col space-y-6">
-      <div class="text-left">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Create Account</h2>
-        <p class="text-sm text-slate-400 mt-1">Start your journey with us today.</p>
+        <p class="text-xs text-center text-slate-400 pt-2">
+          Don't have an account?
+          <button
+            @click="view = 'signup'; errorMessage = ''"
+            class="text-emerald-400 hover:text-emerald-300 font-medium hover:underline"
+          >
+            Sign up
+          </button>
+        </p>
       </div>
 
-      <form @submit.prevent="alert('Account created successfully! Please sign in.'); view = 'signin'" class="flex flex-col space-y-4">
-        <div class="flex flex-col space-y-1.5 text-left">
-          <label class="text-xs font-semibold text-slate-200">Full Name</label>
-          <input type="text" placeholder="John Doe" required class="w-full px-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
+      <!-- 2. SIGN UP VIEW -->
+      <div
+        x-show="view === 'signup'"
+        x-cloak
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        class="flex flex-col space-y-6"
+      >
+        <div class="text-left">
+          <h2 class="text-2xl font-bold text-white tracking-tight">
+            Create Account
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Start your journey with us today.
+          </p>
         </div>
 
-        <div class="flex flex-col space-y-1.5 text-left">
-          <label class="text-xs font-semibold text-slate-200">Email</label>
-          <input type="email" placeholder="name@company.com" required class="w-full px-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
-        </div>
-
-        <div class="flex flex-col space-y-1.5 text-left">
-          <label class="text-xs font-semibold text-slate-200">Password</label>
-          <div class="relative flex items-center">
-            <input :type="showPassword ? 'text' : 'password'" placeholder="Create a password" required class="w-full pl-4 pr-11 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
-            <button type="button" @click="showPassword = !showPassword" class="absolute right-3.5 text-slate-400 hover:text-slate-200 focus:outline-none">
-              <svg x-show="!showPassword" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <svg x-show="showPassword" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" x-cloak>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.007 10.007 0 014.122-.963c4.478 0 8.268 2.943 9.542 7a9.97 9.97 0 01-2.502 4.148M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 6L3 3" />
-              </svg>
-            </button>
+        <form
+          @submit.prevent="alert('Account created successfully! Please sign in.'); view = 'signin'"
+          class="flex flex-col space-y-4"
+        >
+          <div class="flex flex-col space-y-1.5 text-left">
+            <label class="text-xs font-semibold text-slate-200"
+              >Full Name</label
+            >
+            <input
+              type="text"
+              placeholder="John Doe"
+              required
+              class="w-full px-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+            />
           </div>
-        </div>
 
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-lg shadow-emerald-950/50 active:scale-[0.98] mt-2">
-          Create Account
-        </button>
-      </form>
-
-      <p class="text-xs text-center text-slate-400 pt-2">
-        Already have an account? 
-        <button @click="view = 'signin'; errorMessage = ''" class="text-emerald-400 hover:text-emerald-300 font-medium hover:underline">Sign in</button>
-      </p>
-    </div>
-
-    <!-- 3. FORGOT PASSWORD VIEW -->
-    <div x-show="view === 'forgot'" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="flex flex-col space-y-6">
-      <div class="text-left">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Forgot Password</h2>
-        <p class="text-sm text-slate-400 mt-1">Enter your email to receive a password reset link.</p>
-      </div>
-
-      <form @submit.prevent="alert('Password reset link sent!'); view = 'reset'" class="flex flex-col space-y-4">
-        <div class="flex flex-col space-y-1.5 text-left">
-          <label class="text-xs font-semibold text-slate-200">Email Address</label>
-          <input type="email" placeholder="name@company.com" required class="w-full px-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
-        </div>
-
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-lg shadow-emerald-950/50 active:scale-[0.98] mt-2">
-          Send Reset Link
-        </button>
-      </form>
-
-      <p class="text-xs text-center text-slate-400 pt-2">
-        Remembered your password? 
-        <button @click="view = 'signin'; errorMessage = ''" class="text-emerald-400 hover:text-emerald-300 font-medium hover:underline">Sign in</button>
-      </p>
-    </div>
-
-    <!-- 4. RESET PASSWORD VIEW -->
-    <div x-show="view === 'reset'" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="flex flex-col space-y-6">
-      <div class="text-left">
-        <h2 class="text-2xl font-bold text-white tracking-tight">Reset Password</h2>
-        <p class="text-sm text-slate-400 mt-1">Set a new password for your account.</p>
-      </div>
-
-      <form @submit.prevent="alert('Password updated successfully!'); view = 'signin'" class="flex flex-col space-y-4">
-        <div class="flex flex-col space-y-1.5 text-left">
-          <label class="text-xs font-semibold text-slate-200">New Password</label>
-          <div class="relative flex items-center">
-            <input :type="showPassword ? 'text' : 'password'" placeholder="New password" required class="w-full pl-4 pr-11 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
-            <button type="button" @click="showPassword = !showPassword" class="absolute right-3.5 text-slate-400 hover:text-slate-200 focus:outline-none">
-              <svg x-show="!showPassword" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <svg x-show="showPassword" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" x-cloak>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.007 10.007 0 014.122-.963c4.478 0 8.268 2.943 9.542 7a9.97 9.97 0 01-2.502 4.148M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 6L3 3" />
-              </svg>
-            </button>
+          <div class="flex flex-col space-y-1.5 text-left">
+            <label class="text-xs font-semibold text-slate-200">Email</label>
+            <input
+              type="email"
+              placeholder="name@company.com"
+              required
+              class="w-full px-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+            />
           </div>
+
+          <div class="flex flex-col space-y-1.5 text-left">
+            <label class="text-xs font-semibold text-slate-200">Password</label>
+            <div class="relative flex items-center">
+              <input
+                :type="showPassword ? 'text' : 'password'"
+                placeholder="Create a password"
+                required
+                class="w-full pl-4 pr-11 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+              />
+              <button
+                type="button"
+                @click="showPassword = !showPassword"
+                class="absolute right-3.5 text-slate-400 hover:text-slate-200 focus:outline-none"
+              >
+                <svg
+                  x-show="!showPassword"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  />
+                </svg>
+                <svg
+                  x-show="showPassword"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  x-cloak
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.007 10.007 0 014.122-.963c4.478 0 8.268 2.943 9.542 7a9.97 9.97 0 01-2.502 4.148M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 6L3 3"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-lg shadow-emerald-950/50 active:scale-[0.98] mt-2"
+          >
+            Create Account
+          </button>
+        </form>
+
+        <p class="text-xs text-center text-slate-400 pt-2">
+          Already have an account?
+          <button
+            @click="view = 'signin'; errorMessage = ''"
+            class="text-emerald-400 hover:text-emerald-300 font-medium hover:underline"
+          >
+            Sign in
+          </button>
+        </p>
+      </div>
+
+      <!-- 3. FORGOT PASSWORD VIEW -->
+      <div
+        x-show="view === 'forgot'"
+        x-cloak
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        class="flex flex-col space-y-6"
+      >
+        <div class="text-left">
+          <h2 class="text-2xl font-bold text-white tracking-tight">
+            Forgot Password
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Enter your email to receive a password reset link.
+          </p>
         </div>
 
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-lg shadow-emerald-950/50 active:scale-[0.98] mt-2">
-          Update Password
-        </button>
-      </form>
+        <form
+          @submit.prevent="alert('Password reset link sent!'); view = 'reset'"
+          class="flex flex-col space-y-4"
+        >
+          <div class="flex flex-col space-y-1.5 text-left">
+            <label class="text-xs font-semibold text-slate-200"
+              >Email Address</label
+            >
+            <input
+              type="email"
+              placeholder="name@company.com"
+              required
+              class="w-full px-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+            />
+          </div>
 
-      <p class="text-xs text-center text-slate-400 pt-2">
-        <button @click="view = 'signin'; errorMessage = ''" class="text-emerald-400 hover:text-emerald-300 font-medium hover:underline">Back to Sign In</button>
-      </p>
+          <button
+            type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-lg shadow-emerald-950/50 active:scale-[0.98] mt-2"
+          >
+            Send Reset Link
+          </button>
+        </form>
+
+        <p class="text-xs text-center text-slate-400 pt-2">
+          Remembered your password?
+          <button
+            @click="view = 'signin'; errorMessage = ''"
+            class="text-emerald-400 hover:text-emerald-300 font-medium hover:underline"
+          >
+            Sign in
+          </button>
+        </p>
+      </div>
+
+      <!-- 4. RESET PASSWORD VIEW -->
+      <div
+        x-show="view === 'reset'"
+        x-cloak
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        class="flex flex-col space-y-6"
+      >
+        <div class="text-left">
+          <h2 class="text-2xl font-bold text-white tracking-tight">
+            Reset Password
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Set a new password for your account.
+          </p>
+        </div>
+
+        <form
+          @submit.prevent="alert('Password updated successfully!'); view = 'signin'"
+          class="flex flex-col space-y-4"
+        >
+          <div class="flex flex-col space-y-1.5 text-left">
+            <label class="text-xs font-semibold text-slate-200"
+              >New Password</label
+            >
+            <div class="relative flex items-center">
+              <input
+                :type="showPassword ? 'text' : 'password'"
+                placeholder="New password"
+                required
+                class="w-full pl-4 pr-11 py-2.5 bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+              />
+              <button
+                type="button"
+                @click="showPassword = !showPassword"
+                class="absolute right-3.5 text-slate-400 hover:text-slate-200 focus:outline-none"
+              >
+                <svg
+                  x-show="!showPassword"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  />
+                </svg>
+                <svg
+                  x-show="showPassword"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  x-cloak
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.007 10.007 0 014.122-.963c4.478 0 8.268 2.943 9.542 7a9.97 9.97 0 01-2.502 4.148M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 6L3 3"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-lg shadow-emerald-950/50 active:scale-[0.98] mt-2"
+          >
+            Update Password
+          </button>
+        </form>
+
+        <p class="text-xs text-center text-slate-400 pt-2">
+          <button
+            @click="view = 'signin'; errorMessage = ''"
+            class="text-emerald-400 hover:text-emerald-300 font-medium hover:underline"
+          >
+            Back to Sign In
+          </button>
+        </p>
+      </div>
     </div>
-
-  </div>
-
-</body>
+  </body>
 </html>
